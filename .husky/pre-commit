@@ -1,0 +1,19 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# Run linting on staged files
+npm run lint:staged
+
+# Check if lint failed
+if [ $? -ne 0 ]; then
+  echo "❌ Linting failed. Commit aborted."
+  exit 1
+fi
+
+# Format staged files
+npm run lint:fix
+
+# Stage the formatted changes
+git add -A
+
+echo "✓ Pre-commit checks passed and formatting applied."
