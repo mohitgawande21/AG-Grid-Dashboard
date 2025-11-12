@@ -17,10 +17,13 @@
     "*.{js,jsx,ts,tsx}": [
       "eslint --fix",
       "prettier --write"
+    ],
+    "*.{json,md,yaml,yml}": [
+      "prettier --write"
     ]
   },
   "dependencies": {
-        "ag-grid-community": "^31.3.0",
+    "ag-grid-community": "^31.3.0",
     "ag-grid-react": "^31.3.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
