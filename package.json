@@ -8,6 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
+    "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",
+    "lint:staged": "lint-staged",
     "format": "prettier --write .",
     "prepare": "husky install"
   },
@@ -17,8 +19,8 @@
       "prettier --write"
     ]
   },
-        "dependencies": {
-    "ag-grid-community": "^31.3.0",
+  "dependencies": {
+         "ag-grid-community": "^31.3.0",
     "ag-grid-react": "^31.3.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
