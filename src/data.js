@@ -14,7 +14,7 @@ const employees = [
     projectsCompleted: 12,
     isActive: true,
     skills: ["JavaScript", "React", "Node.js"],
-    manager: "Sarah Johnson"
+    manager: "Sarah Johnson",
   },
   {
     id: 2,
@@ -31,7 +31,7 @@ const employees = [
     projectsCompleted: 8,
     isActive: true,
     skills: ["Digital Marketing", "SEO", "Analytics"],
-    manager: "Michael Brown"
+    manager: "Michael Brown",
   },
   {
     id: 3,
@@ -48,7 +48,7 @@ const employees = [
     projectsCompleted: 15,
     isActive: true,
     skills: ["Strategy", "Leadership", "Brand Management"],
-    manager: null
+    manager: null,
   },
   {
     id: 4,
@@ -65,7 +65,7 @@ const employees = [
     projectsCompleted: 18,
     isActive: true,
     skills: ["Team Leadership", "Architecture", "Python"],
-    manager: "David Wilson"
+    manager: "David Wilson",
   },
   {
     id: 5,
@@ -82,7 +82,7 @@ const employees = [
     projectsCompleted: 25,
     isActive: true,
     skills: ["Technical Strategy", "Leadership", "Cloud Architecture"],
-    manager: null
+    manager: null,
   },
   {
     id: 6,
@@ -99,7 +99,7 @@ const employees = [
     projectsCompleted: 6,
     isActive: true,
     skills: ["CRM", "Negotiation", "Customer Relations"],
-    manager: "Robert Martinez"
+    manager: "Robert Martinez",
   },
   {
     id: 7,
@@ -116,7 +116,7 @@ const employees = [
     projectsCompleted: 11,
     isActive: true,
     skills: ["Sales Strategy", "Team Management", "B2B Sales"],
-    manager: "Jennifer Lee"
+    manager: "Jennifer Lee",
   },
   {
     id: 8,
@@ -133,7 +133,7 @@ const employees = [
     projectsCompleted: 16,
     isActive: true,
     skills: ["Strategic Sales", "Leadership", "Market Analysis"],
-    manager: null
+    manager: null,
   },
   {
     id: 9,
@@ -150,7 +150,7 @@ const employees = [
     projectsCompleted: 7,
     isActive: true,
     skills: ["Recruitment", "Employee Relations", "HRIS"],
-    manager: "Karen White"
+    manager: "Karen White",
   },
   {
     id: 10,
@@ -167,7 +167,7 @@ const employees = [
     projectsCompleted: 13,
     isActive: true,
     skills: ["HR Strategy", "Policy Development", "Leadership"],
-    manager: null
+    manager: null,
   },
   {
     id: 11,
@@ -184,7 +184,7 @@ const employees = [
     projectsCompleted: 4,
     isActive: true,
     skills: ["Java", "Spring Boot", "MySQL"],
-    manager: "Sarah Johnson"
+    manager: "Sarah Johnson",
   },
   {
     id: 12,
@@ -201,7 +201,7 @@ const employees = [
     projectsCompleted: 9,
     isActive: true,
     skills: ["Financial Modeling", "Excel", "SAP"],
-    manager: "Thomas Clark"
+    manager: "Thomas Clark",
   },
   {
     id: 13,
@@ -218,7 +218,7 @@ const employees = [
     projectsCompleted: 14,
     isActive: true,
     skills: ["Financial Planning", "Budget Management", "Leadership"],
-    manager: null
+    manager: null,
   },
   {
     id: 14,
@@ -235,7 +235,7 @@ const employees = [
     projectsCompleted: 5,
     isActive: true,
     skills: ["Content Writing", "Social Media", "Adobe Creative"],
-    manager: "Michael Brown"
+    manager: "Michael Brown",
   },
   {
     id: 15,
@@ -252,7 +252,7 @@ const employees = [
     projectsCompleted: 10,
     isActive: true,
     skills: ["AWS", "Docker", "Kubernetes"],
-    manager: "Sarah Johnson"
+    manager: "Sarah Johnson",
   },
   {
     id: 16,
@@ -269,7 +269,7 @@ const employees = [
     projectsCompleted: 8,
     isActive: false,
     skills: ["Account Management", "Salesforce", "Presentation"],
-    manager: "Robert Martinez"
+    manager: "Robert Martinez",
   },
   {
     id: 17,
@@ -286,7 +286,7 @@ const employees = [
     projectsCompleted: 12,
     isActive: true,
     skills: ["Accounting", "Tax Preparation", "QuickBooks"],
-    manager: "Thomas Clark"
+    manager: "Thomas Clark",
   },
   {
     id: 18,
@@ -303,7 +303,7 @@ const employees = [
     projectsCompleted: 6,
     isActive: true,
     skills: ["Talent Acquisition", "LinkedIn Recruiter", "Interviewing"],
-    manager: "Karen White"
+    manager: "Karen White",
   },
   {
     id: 19,
@@ -320,7 +320,7 @@ const employees = [
     projectsCompleted: 11,
     isActive: true,
     skills: ["Test Automation", "Selenium", "API Testing"],
-    manager: "Sarah Johnson"
+    manager: "Sarah Johnson",
   },
   {
     id: 20,
@@ -337,8 +337,8 @@ const employees = [
     projectsCompleted: 7,
     isActive: true,
     skills: ["Google Ads", "Facebook Ads", "Email Marketing"],
-    manager: "Michael Brown"
-  }
-]
+    manager: "Michael Brown",
+  },
+];
 
-export default employees
+export default employees;

@@ -10,17 +10,17 @@ metadata:
 spec:
   ingressClassName: nginx
   tls:
-  - hosts:
-    - dashboard.example.com
-    secretName: ag-grid-dashboard-tls
+    - hosts:
+        - dashboard.example.com
+      secretName: ag-grid-dashboard-tls
   rules:
-  - host: dashboard.example.com
-    http:
-      paths:
-      - path: /
-        pathType: Prefix
-        backend:
-          service:
-            name: ag-grid-dashboard-service
-            port:
-              number: 80
+    - host: dashboard.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: ag-grid-dashboard-service
+                port:
+                  number: 80

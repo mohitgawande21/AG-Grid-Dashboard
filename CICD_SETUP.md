@@ -48,6 +48,7 @@ Go to **Manage Jenkins** → **Manage Credentials** → **(global)** → **Add C
 Add the following credentials:
 
 #### a) Docker Registry Credentials
+
 - Kind: **Username with password**
 - Username: `your-docker-username`
 - Password: `your-docker-password` (or personal access token)
@@ -55,12 +56,14 @@ Add the following credentials:
 - Description: `Docker Registry Credentials`
 
 #### b) Docker Registry URL
+
 - Kind: **Secret text**
 - Secret: `docker.io/your-username` (or your registry URL)
 - ID: `docker-registry-url`
 - Description: `Docker Registry URL`
 
 #### c) Kubernetes Config
+
 - Kind: **Secret file**
 - File: Upload your kubeconfig file (from `~/.kube/config`)
 - ID: `kubeconfig-file`
@@ -84,6 +87,7 @@ Add the following credentials:
 ### 1.4 Configure GitHub Webhook (Optional but Recommended)
 
 In GitHub repository:
+
 1. Go to **Settings** → **Webhooks** → **Add webhook**
 2. Payload URL: `http://your-jenkins-url/github-webhook/`
 3. Content type: `application/json`
@@ -137,15 +141,18 @@ docker push your-username/ag-grid-dashboard:latest
 ### 3.1 Prerequisites
 
 Ensure your K8s cluster has:
+
 - **nginx-ingress-controller** installed
 - **cert-manager** (optional, for HTTPS/TLS)
 
 Install nginx ingress controller:
+
 ```bash
 kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.8.1/deploy/static/provider/cloud/deploy.yaml
 ```
 
 Install cert-manager (optional):
+
 ```bash
 kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.13.0/cert-manager.yaml
 ```
@@ -206,15 +213,15 @@ kubectl apply -f k8s/ingress.yaml
 
 ### 4.2 Pipeline Stages Breakdown
 
-| Stage | Action |
-|-------|--------|
-| **Checkout** | Clone repo from GitHub |
-| **Build & Test** | `npm ci`, `npm run build`, optionally `npm test` |
-| **SonarQube Analysis** | Code quality checks (optional) |
-| **Build Docker Image** | Create Docker image with app |
-| **Push to Registry** | Push image to Docker Hub / ECR / GCR |
-| **Deploy to Kubernetes** | Update K8s deployment with new image |
-| **Smoke Tests** | Verify app is healthy via `/health` endpoint |
+| Stage                    | Action                                           |
+| ------------------------ | ------------------------------------------------ |
+| **Checkout**             | Clone repo from GitHub                           |
+| **Build & Test**         | `npm ci`, `npm run build`, optionally `npm test` |
+| **SonarQube Analysis**   | Code quality checks (optional)                   |
+| **Build Docker Image**   | Create Docker image with app                     |
+| **Push to Registry**     | Push image to Docker Hub / ECR / GCR             |
+| **Deploy to Kubernetes** | Update K8s deployment with new image             |
+| **Smoke Tests**          | Verify app is healthy via `/health` endpoint     |
 
 ### 4.3 Monitor Deployment
 
@@ -254,10 +261,10 @@ environment {
 Edit `k8s/deployment.yaml` to adjust:
 
 ```yaml
-replicas: 3                                    # number of pod replicas
-resources.requests.memory: "64Mi"             # minimum memory
-resources.limits.memory: "256Mi"              # maximum memory
-livenessProbe.initialDelaySeconds: 10         # startup grace period
+replicas: 3 # number of pod replicas
+resources.requests.memory: "64Mi" # minimum memory
+resources.limits.memory: "256Mi" # maximum memory
+livenessProbe.initialDelaySeconds: 10 # startup grace period
 ```
 
 ---
@@ -289,6 +296,7 @@ kubectl port-forward svc/ag-grid-dashboard-service 8000:80 -n default
 ### 6.3 Health Checks
 
 The deployment includes:
+
 - **Liveness Probe**: Restarts unhealthy pods
 - **Readiness Probe**: Removes pods from traffic if not ready
 - **Health Endpoint**: `/health` returns "healthy"
@@ -302,6 +310,7 @@ The deployment includes:
 **Issue**: `docker: command not found`
 
 **Solution**:
+
 ```bash
 # Ensure Docker is installed on Jenkins agent
 # Or use Jenkins Docker plugin
@@ -315,6 +324,7 @@ docker ps
 **Issue**: `ImagePullBackOff`
 
 **Solution**:
+
 ```bash
 # Check image exists in registry
 docker images | grep ag-grid-dashboard
@@ -331,6 +341,7 @@ kubectl get secrets
 **Issue**: Cannot reach app via ingress
 
 **Solution**:
+
 ```bash
 # Check ingress configuration
 kubectl get ingress -A
