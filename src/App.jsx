@@ -13,7 +13,7 @@ import sampleData from "./data";
 export default function App() {
   const gridRef = useRef(null);
   const [quickFilter, setQuickFilter] = useState("");
-
+  const [unusedState, setUnusedState] = useState("");
   const columnDefs = useMemo(
     () => [
       {
